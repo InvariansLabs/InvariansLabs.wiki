@@ -112,3 +112,25 @@ It is non-prescriptive. The agent reads the PoEC, consults the Pattern Reference
 | S2D1 | 3.0% | ETH Merge, Shanghai, SOL outages |
 | S1D2 | 1.7% | DeFi Summer, NFT Mania, ETF March 2024 |
 | S2D2 | 0.2% | Maximum systemic congestion |
+
+---
+
+## τ and π — The two measurement axes
+
+The SxDx regime is derived from two independent axes, measured separately and combined to produce a four-state classification.
+
+**τ (tau) — Structural rhythm**
+
+Block production cadence and continuity. Measures whether the chain is producing blocks at its expected rate with expected finalization patterns.
+
+τ is not gas price. τ is not mempool depth. A degraded τ (S2) can occur with no visible economic signature — no fee spike, no congestion visible to end users.
+
+**π (pi) — Demand pressure**
+
+Economic load on the chain: transaction volume, fee pressure, and demand relative to calibrated baseline.
+
+π can be elevated (D2) while τ remains healthy (S1). This is the typical demand surge scenario (DeFi activity, NFT events, ETF-driven flows).
+
+---
+
+*Canonical definitions · [invarians.com/glossary.html](https://invarians.com/glossary.html)*
