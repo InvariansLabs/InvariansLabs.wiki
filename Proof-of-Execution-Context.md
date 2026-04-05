@@ -1,12 +1,12 @@
-# Proof of Execution Context
+# Execution Context
 
-A Proof of Execution Context (PoEC) is a cryptographically signed attestation of the structural regime of blockchain infrastructure at a given time.
+An on-chain execution context is a cryptographically signed attestation of the structural regime of blockchain infrastructure at a given time.
 
 It answers the question: **"Is this chain operating within its normal structural parameters?"**
 
 ---
 
-## What a PoEC contains
+## What an execution context contains
 
 ```json
 {
@@ -32,11 +32,11 @@ It answers the question: **"Is this chain operating within its normal structural
 
 ---
 
-## What a PoEC is not
+## What execution context is not
 
-A PoEC is not a recommendation. Invarians does not prescribe agent behavior.
+An execution context attestation is not a recommendation. Invarians does not prescribe agent behavior.
 
-The PoEC certifies a state. The agent applies its own execution policy.
+Invarians certifies the state. The agent applies its own execution policy.
 
 ```python
 # Invarians certifies the state
@@ -60,7 +60,7 @@ else:
 
 The signature allows any downstream system to verify that the attestation was produced by Invarians and has not been altered.
 
-An agent logging its PoEC at execution time creates an auditable record: "at this timestamp, the infrastructure was in this certified state, and I acted accordingly."
+An agent logging its execution context at execution time creates an auditable record: "at this timestamp, the infrastructure was in this certified state, and I acted accordingly."
 
 This is execution accountability — not just execution.
 
@@ -80,7 +80,7 @@ This key maps directly to the Pattern Reference — the historical record of obs
 
 ## Temporal composite structure
 
-The PoEC is not a single-speed measurement. It combines:
+The execution context is not a single-speed measurement. It combines:
 
 | Layer | Measurement window | Method |
 |-------|--------------------|--------|
@@ -94,7 +94,7 @@ The agent receives structural (slow) + operational (fast) information in a singl
 
 ## Stale attestations
 
-A PoEC expires after 1 hour. Consuming a stale attestation carries increasing risk:
+An execution context attestation expires after 1 hour. Consuming a stale attestation carries increasing risk:
 
 | Age | `oracle_status` | `stale_action` | Recommended behavior |
 |-----|----------------|----------------|---------------------|

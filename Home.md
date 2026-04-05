@@ -6,7 +6,7 @@ Invarians certifies the structural regime of blockchain infrastructure for auton
 
 ## What Invarians produces
 
-**Proof of Execution Context (PoEC)** — a signed attestation of L1 regime × L2 regime × Bridge state. Timestamped. Verifiable.
+**On-chain execution context** — a signed attestation of L1 regime × L2 regime × Bridge state. Timestamped. Cryptographically verifiable.
 
 **SxDx structural regime** — derived from τ (block cadence) and π (demand pressure). Four states: S1D1 · S1D2 · S2D1 · S2D2.
 
@@ -28,7 +28,7 @@ Invarians certifies what the infrastructure looked like when your agent acted.
 
 - [Glossary](Glossary)
 - [Structural Regimes](Structural-Regimes)
-- [Proof of Execution Context](Proof-of-Execution-Context)
+- [Execution Context](Proof-of-Execution-Context)
 - [Integration Guide](Integration-Guide)
 
 ---

@@ -5,19 +5,21 @@ These definitions are the reference for all documentation, articles, and integra
 
 ---
 
-## Proof of Execution Context (PoEC)
+## On-Chain Execution Context
 
-A Proof of Execution Context (PoEC) is a cryptographically signed attestation of the structural regime of a blockchain at a given time.
+An on-chain execution context is a cryptographically signed attestation of the structural regime of a blockchain at a given time.
 
 It answers the question: "Is this chain operating within its normal structural parameters?"
 
-A PoEC contains:
+An execution context contains:
 - `l1_state`: S1D1 | S1D2 | S2D1 | S2D2 — structural regime of the L1 chain
 - `l2_state`: S1D1 | S1D2 | S2D1 | S2D2 — structural regime of the L2 chain
 - `bridge_state`: BS1 | BS2 — operational state of the bridge
 - `signature`: Ed25519 — cryptographic proof of integrity
 
-Autonomous agents consume a PoEC before executing on-chain operations.
+Autonomous agents consume an execution context before executing on-chain operations.
+
+*The execution context is delivered internally as a signed `proof_of_execution_context` field, accessible via `ctx.proof` in the SDK.*
 
 ---
 
@@ -54,7 +56,7 @@ S2D1 has been observed during:
 
 No fee monitor or gas tracker detects S2D1. Invarians is the only instrument that surfaces this regime through structural invariant measurement.
 
-An agent acting during S2D1 without a PoEC is acting on incomplete information.
+An agent acting during S2D1 without a certified execution context is acting on incomplete information.
 
 ---
 
@@ -104,7 +106,7 @@ An attestation becomes stale when the oracle has not refreshed its data within t
 
 The Pattern Reference is a historical record of all 32 possible execution contexts (4 L1 regimes × 4 L2 regimes × 2 bridge states), with observed frequencies and documented events for each combination.
 
-It is non-prescriptive. The agent reads the PoEC, consults the Pattern Reference, and applies its own policy.
+It is non-prescriptive. The agent reads the execution context, consults the Pattern Reference, and applies its own policy.
 
 | L1 State | Frequency (ETH) | Documented events |
 |----------|----------------|-------------------|

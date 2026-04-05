@@ -1,6 +1,6 @@
 # Integration Guide
 
-How an autonomous agent consumes a Proof of Execution Context from Invarians.
+How an autonomous agent consumes an on-chain execution context from Invarians.
 
 ---
 
@@ -131,7 +131,7 @@ The agent calls `get_execution_context()` as a native tool in its reasoning loop
 mcp install invarians-mcp
 ```
 
-The LLM agent receives the PoEC as structured tool output and incorporates it into its reasoning before acting on-chain.
+The LLM agent receives the execution context as structured tool output and incorporates it into its reasoning before acting on-chain.
 
 ---
 
@@ -139,6 +139,6 @@ The LLM agent receives the PoEC as structured tool output and incorporates it in
 
 - [Glossary](Glossary)
 - [Structural Regimes](Structural-Regimes)
-- [Proof of Execution Context](Proof-of-Execution-Context)
+- [Execution Context](Proof-of-Execution-Context)
 - [API reference](https://agentic.invarians.com/api.html)
 - [Python SDK](https://github.com/InvariansLabs/invarians-py)

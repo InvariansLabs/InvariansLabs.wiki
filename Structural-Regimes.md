@@ -67,7 +67,7 @@ Observed during:
 - Ethereum Shanghai upgrade (April 2023)
 - Solana outage events
 
-**For autonomous agents**: do not rely on gas price or fee monitors alone. S2D1 requires a structural attestation. Acting without PoEC during S2D1 is acting blind.
+**For autonomous agents**: do not rely on gas price or fee monitors alone. S2D1 requires a structural attestation. Acting without a certified execution context during S2D1 is acting blind.
 
 ---
 
@@ -91,7 +91,7 @@ Structural regimes propagate across layers with characteristic signatures:
 |----------|-------------|-----------------|-------------|
 | S1D1 | π↓ μ↓ σ↓ | Calm global | Execute |
 | S1D2 | π↑ μ stable σ stable | L1 demand — L2 absorbing normally | Execute with elevated gas |
-| S2D1 | π↓ μ↑ σ↑ | **Structural stress invisible at L1 surface** | Warning — check PoEC |
+| S2D1 | π↓ μ↑ σ↑ | **Structural stress invisible at L1 surface** | Warning — check execution context |
 | S2D2 | π↑ μ↑ σ↑ | Systemic congestion all layers | Defer |
 
 ---
@@ -114,6 +114,6 @@ The question Invarians answers: **"Is this chain operating within its normal str
 ## Reference
 
 - [Glossary](Glossary)
-- [Proof of Execution Context](Proof-of-Execution-Context)
+- [Execution Context](Proof-of-Execution-Context)
 - [Integration Guide](Integration-Guide)
 - [API reference](https://agentic.invarians.com/api.html)
