@@ -10,8 +10,8 @@ It answers the question: **"Is this chain operating within its normal structural
 
 ```json
 {
-  "l1_state": "S1D1",
-  "l2_state": "S1D1",
+  "l1_regime": "S1D1",
+  "l2_regime": "S1D1",
   "bridge_state": "BS1",
   "pattern_key": "S1D1×S1D1×BS1",
   "issued_at": "2026-04-03T10:00:00Z",
@@ -22,8 +22,8 @@ It answers the question: **"Is this chain operating within its normal structural
 
 | Field | Description |
 |-------|-------------|
-| `l1_state` | Structural regime of the L1 chain (S1D1 · S1D2 · S2D1 · S2D2) |
-| `l2_state` | Structural regime of the L2 chain |
+| `l1_regime` | Structural regime of the L1 chain (S1D1 · S1D2 · S2D1 · S2D2) |
+| `l2_regime` | Structural regime of the L2 chain |
 | `bridge_state` | Operational state of the bridge (BS1 · BS2) |
 | `pattern_key` | Composite key: L1 × L2 × Bridge — maps to Pattern Reference |
 | `issued_at` | Timestamp of attestation |

@@ -12,8 +12,8 @@ An on-chain execution context is a cryptographically signed attestation of the s
 It answers the question: "Is this chain operating within its normal structural parameters?"
 
 An execution context contains:
-- `l1_state`: S1D1 | S1D2 | S2D1 | S2D2 — structural regime of the L1 chain
-- `l2_state`: S1D1 | S1D2 | S2D1 | S2D2 — structural regime of the L2 chain
+- `l1_regime`: S1D1 | S1D2 | S2D1 | S2D2 — structural regime of the L1 chain
+- `l2_regime`: S1D1 | S1D2 | S2D1 | S2D2 — structural regime of the L2 chain
 - `bridge_state`: BS1 | BS2 — operational state of the bridge
 - `signature`: Ed25519 — cryptographic proof of integrity
 
@@ -132,6 +132,76 @@ Block production cadence and continuity. Measures whether the chain is producing
 Economic load on the chain: transaction volume, fee pressure, and demand relative to calibrated baseline.
 
 π can be elevated (D2) while τ remains healthy (S1). This is the typical demand surge scenario (DeFi activity, NFT events, ETF-driven flows).
+
+---
+
+---
+
+## Technical Reference — API & Code
+
+Internal field names and identifiers used in the Invarians API, SDK, and backend services.
+These names are stable and will not change in the API contract.
+They differ deliberately from the public product terminology.
+
+---
+
+### `proof_of_execution_context` — API field
+
+The JSON field in the Invarians API response that carries the signed execution context attestation.
+
+**This is not a consensus mechanism.** The name does not refer to Proof of Work, Proof of Stake, or any blockchain consensus protocol. In Invarians, "proof" designates a cryptographically signed, independently verifiable certified record — specifically the structural regime and bridge state certified at the moment of query.
+
+| Term | Value |
+|------|-------|
+| Public term | On-chain execution context |
+| API field | `proof_of_execution_context` |
+| SDK access | `ctx.proof` · `ctx.proof.l1_regime` · `ctx.proof.bridge_state` |
+
+---
+
+### `oracle_status` — API field
+
+An Invarians API field indicating the freshness state of the attestation at the moment of response.
+
+**This is not a blockchain oracle.** Invarians does not operate as a decentralized oracle network (such as Chainlink or Band Protocol). Invarians reads on-chain data via RPC and delivers certified attestations to off-chain agents. The term "oracle" in `oracle_status` is an internal Invarians denomination referring to the data collection and attestation service — not a decentralized oracle node.
+
+| Value | Meaning |
+|-------|---------|
+| `"OK"` | Attestation is fresh — data age within threshold (under 1 hour) |
+| `"STALE"` | Data age exceeds threshold — see `stale_action` for recommended behavior |
+
+---
+
+### `regime` vs `state`
+
+Two distinct technical terms for two distinct measurement types.
+
+| Field | Applies to | Window | Values |
+|-------|-----------|--------|--------|
+| `l1_regime`, `l2_regime` | L1 and L2 chains | ~1 hour | S1D1 · S1D2 · S2D1 · S2D2 |
+| `bridge_state` | Bridges only | 5–15 min | BS1 (nominal) · BS2 (degraded) |
+
+The terminology is intentional: bridges transition faster than structural regimes. Different words reflect different measurement scales.
+
+---
+
+### `attestation` — API object
+
+The complete signed payload delivered by the Invarians API for a single chain. Encompasses the execution context, the signature, the timestamp, and the freshness metadata (stale policy).
+
+Contains: `proof_of_execution_context` · `oracle_status` · `stale_action` · `issued_at` · `expires_at` · `signature`
+
+Stale states: `ok` (<1h) · `caution` (1–2h) · `wait` (>2h)
+
+Expired attestations remain cryptographically verifiable via `/verify`.
+
+---
+
+### `invarians-oracle` — Backend service
+
+The internal name of the Invarians backend service responsible for collecting on-chain data, computing structural regimes, and delivering signed attestations via the API.
+
+**Not a decentralized oracle network.** The term "oracle" here refers to the Invarians data collection and attestation service — a centralized backend that reads public on-chain data via RPC and certifies the structural state it observes. Decentralization via Chainlink Functions is on the roadmap for Q4 2026.
 
 ---
 
